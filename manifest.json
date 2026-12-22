@@ -1,6 +1,6 @@
 {
- "version": "1.2.1",
- "notes": "Tailscale démarre en même temps que Zapordi, sur le PC et sur le téléphone.",
+ "version": "1.2.2",
+ "notes": "Les mises à jour sont détectées sans délai, et l'écran distingue la version du PC de celle de l'application. Inclut le démarrage de Tailscale avec Zapordi.",
  "files": {
   "_internal/_asyncio.pyd": {
    "sha256": "fb0768cc8b00cee43638bea2770cae08f2076298ec3db07634818448b6ad67c9",
@@ -99,7 +99,7 @@
    "size": 10752
   },
   "_internal/Desinstaller.exe": {
-   "sha256": "86756ca639e85df3fa52827ef5276f79f6b707bc2faa20f82c2385beec5075cc",
+   "sha256": "9a74661d2fe416b688937cea6cfa189de87f04d04189cf584c04e078b339569a",
    "size": 51200
   },
   "_internal/libcrypto-3.dll": {
@@ -439,7 +439,7 @@
    "size": 5187
   },
   "_internal/zapordi/release.json": {
-   "sha256": "00c8b85e7d74e5aeb6e6c3c264fbfb189f633f1c0e95619844036d7942d4a346",
+   "sha256": "8c4e19814b8881f9fefc02450200b3989d4fcb529d53548d5fc7ff8608e9b271",
    "size": 94
   },
   "_internal/zapordi/server.pyc": {
@@ -455,8 +455,8 @@
    "size": 15875
   },
   "_internal/zapordi/updater.pyc": {
-   "sha256": "f6b43c9036b5507dff54bfdc8f28d18a110ff26065daa9da932761e2b6b5079a",
-   "size": 23317
+   "sha256": "5d1870e5ee3112221bae37549e18255486ec6969bd4e7789ca89629e730689cc",
+   "size": 24917
   },
   "_internal/zapordi/web/app.js": {
    "sha256": "c72d9a5afbeb8c1fabc49fef7f86c92971bee703a41611a94f2e197280bc3f20",
@@ -487,8 +487,8 @@
    "size": 14074
   },
   "_internal/zapordi/web/update.js": {
-   "sha256": "41232d5e24427e3d6565404a78649911d40592e46351cc7ce5f66c2915277dad",
-   "size": 2600
+   "sha256": "876e1eb5941d07ceb24df6af85fb54e7bca96fe9891a77349467815ded46556c",
+   "size": 3034
   },
   "_internal/zapordi/window.pyc": {
    "sha256": "f20bf78760c5a2868b4aa1008751625f446a61596de15fd13d14906ead6c48af",

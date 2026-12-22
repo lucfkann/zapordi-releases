@@ -30,7 +30,13 @@ function renderUpdate(box, update, act) {
     p.textContent = content; p.className = className;
     return p;
   };
-  const parts = [paragraph(`Version ${update.version}`, "version")];
+  const onPc = location.pathname === "/pc";
+  const parts = [paragraph(onPc ? `Version ${update.version}` : `Zapordi sur le PC : version ${update.version}`, "version")];
+  if (!onPc && /Android.*; wv\)/.test(navigator.userAgent)) {
+    const app = navigator.userAgent.match(/ZapordiApp\/([\d.]+)/);
+    parts.push(paragraph(app ? `Application du téléphone : version ${app[1]}`
+      : "L'application du téléphone a une mise à jour : ferme-la complètement, puis rouvre-la pour la recevoir."));
+  }
   if (update.failed) parts.push(paragraph(`La version ${update.failed} n'a pas démarré. La précédente a été remise.`, "failed"));
   if (view.text) parts.push(paragraph(view.text));
   if (view.notes) parts.push(paragraph(view.notes, "notes"));
