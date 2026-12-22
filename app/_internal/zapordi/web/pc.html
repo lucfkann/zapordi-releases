@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Zapordi – Associer un téléphone</title>
+<title>Zapordi</title>
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/style.css">
 <style>
@@ -88,7 +88,13 @@ function renderDevices(devices) {
   }));
 }
 
-const showUpdate = update => renderUpdate($("update"), update, action => api("/pc/update/" + action, "POST").then(showUpdate));
+let version = null;
+const showUpdate = update => {
+  // Après une mise à jour, la page ouverte est encore l'ancienne.
+  if (version && update.version !== version) return location.reload();
+  version = update.version;
+  renderUpdate($("update"), update, action => api("/pc/update/" + action, "POST").then(showUpdate));
+};
 
 let last = "";
 async function refresh() {

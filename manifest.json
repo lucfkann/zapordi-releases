@@ -1,6 +1,6 @@
 {
- "version": "1.0.0",
- "notes": "Première version : média et volume, écran en direct, souris et clavier, fenêtres, applications, fichiers et mises à jour.",
+ "version": "1.1.0",
+ "notes": "Une vraie fenêtre Zapordi à la place de l'onglet du navigateur, et un installateur pour Windows.",
  "files": {
   "_internal/_asyncio.pyd": {
    "sha256": "fb0768cc8b00cee43638bea2770cae08f2076298ec3db07634818448b6ad67c9",
@@ -9,6 +9,10 @@
   "_internal/_bz2.pyd": {
    "sha256": "2ae45b2ff932dc8a864c862d8150eb3f5b55e60e3e74ec554c4f52c4f1ad81e0",
    "size": 86240
+  },
+  "_internal/_cffi_backend.cp315-win_amd64.pyd": {
+   "sha256": "41f528cda715179bed45be6913f48aa07ae34c2c04f7ebbd74740632096d213d",
+   "size": 181760
   },
   "_internal/_ctypes.pyd": {
    "sha256": "8bb22628ae859877b1cf55381c1a8cf54bb0aa70c56295053bc3303262e21c87",
@@ -86,6 +90,18 @@
    "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db",
    "size": 82
   },
+  "_internal/clr_loader/ffi/dlls/amd64/ClrLoader.dll": {
+   "sha256": "07f62bcb1b70320f221ffb2cfc5ce6133815195f3e7cdb8d833222506188c2ac",
+   "size": 10752
+  },
+  "_internal/clr_loader/ffi/dlls/x86/ClrLoader.dll": {
+   "sha256": "3128381d133f4ff746add70100cfef713ce2d78f2b12c02ec24ec453c5dfab0d",
+   "size": 10752
+  },
+  "_internal/Desinstaller.exe": {
+   "sha256": "30675c36689106091cf76e9ab756a986dff9cbe0fe054f47552141b2e5ad979a",
+   "size": 51200
+  },
   "_internal/libcrypto-3.dll": {
    "sha256": "75495fe0e079ab00d49be740d3c710a0b94e3f74f9648cb7cc9f768fc7f52319",
    "size": 6021880
@@ -102,9 +118,21 @@
    "sha256": "bda0c982edda1012a37615caec05f164382163027d9ca1520fd63d6627772b72",
    "size": 1139
   },
+  "_internal/licences/bottle.txt": {
+   "sha256": "48f97c5e1e64c5c8216cf78f933e0a54f191b4507fa19a1407cea4e6e888c677",
+   "size": 1126
+  },
+  "_internal/licences/cffi.txt": {
+   "sha256": "29183a1d0d539ef61507e87f34f50bcf6e34c001a5bd11b8f13792c81bd17346",
+   "size": 1179
+  },
   "_internal/licences/click.txt": {
    "sha256": "95e61f54a9882775f0bc7d3cc4a27e8cfca17cf924f35d521f8e40f58d432c12",
    "size": 1540
+  },
+  "_internal/licences/clr_loader.txt": {
+   "sha256": "2584880647b9b276f5e266ecfedce3c6cbff994455e99620c8ea4dcb8d5bf228",
+   "size": 1142
   },
   "_internal/licences/comtypes.txt": {
    "sha256": "72bca342bcf598f4422dbb2bacb54fc9038f3ccfab4f999ac1394b4b5126c7bc",
@@ -122,6 +150,10 @@
    "sha256": "92ed15e7ae46ed92015790f6314e22c6293877870e920c1346a328a8a4b97611",
    "size": 76952
   },
+  "_internal/licences/proxy_tools.txt": {
+   "sha256": "ef506049ae60c2d84455af329939c8bb3b8def1ff5b435b0f7f7aacfef7657ba",
+   "size": 66
+  },
   "_internal/licences/psutil.txt": {
    "sha256": "9d310d6f1a10347ec3aaf609a2448b3695bc0523cef37de7cde31212ef5177f1",
    "size": 1615
@@ -130,6 +162,10 @@
    "sha256": "bae134e59d55b07fb4174f19800df0a4d45e585ababdfc5377c1448904d40562",
    "size": 1139
   },
+  "_internal/licences/pycparser.txt": {
+   "sha256": "82f04754b75a20fde205c2f999acc808d23a4776904ec8330145fc9a097405e9",
+   "size": 1614
+  },
   "_internal/licences/pystray.txt": {
    "sha256": "3077b61d4c781f56fa051a3e3b0051d9e33666d18e67bf35fcd9785c4da06ad4",
    "size": 42875
@@ -137,6 +173,14 @@
   "_internal/licences/Python.txt": {
    "sha256": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68",
    "size": 35407
+  },
+  "_internal/licences/pythonnet.txt": {
+   "sha256": "e561a7244503b6b42c1ab4d59c365992c4d32c3705cb3db398e749139be46b7f",
+   "size": 6266
+  },
+  "_internal/licences/pywebview.txt": {
+   "sha256": "9999fc9eefc4a8bc4bb2b2d64cef76b577d4a83cee8fe70bc03ae6a11ad0ad93",
+   "size": 3097
   },
   "_internal/licences/segno.txt": {
    "sha256": "dc2b15ff69ef357a160ef3cb2618ca46bb1474d116a1bb1d69123a990edd95a4",
@@ -222,6 +266,18 @@
    "sha256": "9862572fd449f32a62c1eaec2c6750a9c9fa512f4c9c2ea0e66776cf9212b7c2",
    "size": 7910624
   },
+  "_internal/pythonnet/runtime/Python.Runtime.deps.json": {
+   "sha256": "1df8757c717cda3d84ba1059d6c0c8d728a64013afcb2564f0edb5fe4582053f",
+   "size": 5984
+  },
+  "_internal/pythonnet/runtime/Python.Runtime.dll": {
+   "sha256": "2ebd4492e28442ef1f1af587afe5b3a090c2ebfa220758ded4f1450f2a27f13a",
+   "size": 451584
+  },
+  "_internal/pythonnet/runtime/Python.Runtime.xml": {
+   "sha256": "e4f896b8c692f79c55a766c4269c74d0bb2149a7fcef327c4eaf9faff8d28677",
+   "size": 189214
+  },
   "_internal/select.pyd": {
    "sha256": "d39e00967809d2d2cf8aea78f6fd39923cfb4ad426ccd19bbfe7163020dafffe",
    "size": 32992
@@ -274,6 +330,62 @@
    "sha256": "d202f06196b40b67e1802c5647673c1da870522a29aa89d5095d30570120e9f1",
    "size": 101
   },
+  "_internal/webview/js/api.js": {
+   "sha256": "cb68b8bed427fa356aea26376e497552f55d91329c093c026a65230d074e2b27",
+   "size": 8612
+  },
+  "_internal/webview/js/customize.js": {
+   "sha256": "ed14d0b594266dfe3834cc8565b44a8157420432aeef4f733ab505bd6ed89b8a",
+   "size": 4443
+  },
+  "_internal/webview/js/finish.js": {
+   "sha256": "751443083dd1d2b2ef4142692f25bc4f6e04f8de4d82c455c73473700f00c8cb",
+   "size": 357
+  },
+  "_internal/webview/js/lib/dom_json.js": {
+   "sha256": "70fae2a8a8ebc790dc616aa7976074cedd802275c173c90ad4bf3bd14163f9c4",
+   "size": 26097
+  },
+  "_internal/webview/js/lib/polyfill.js": {
+   "sha256": "481a08f5337a770acf49b38c2f58dd0c95f92bf9dbd92bf82b596836ea343ab5",
+   "size": 27434
+  },
+  "_internal/webview/js/state.js": {
+   "sha256": "68ee87ec01563cbcab77a57704a32f19b47436c9d5e254bfba9675a51c132075",
+   "size": 1828
+  },
+  "_internal/webview/lib/Microsoft.Web.WebView2.Core.dll": {
+   "sha256": "8219a3135436c147f8eb02fb831e99596103eebc18b6d7b794ca93f4c67018a2",
+   "size": 649800
+  },
+  "_internal/webview/lib/Microsoft.Web.WebView2.WinForms.dll": {
+   "sha256": "c48f8d729dc531288d2c53a6241effe7922ed1b947850b2442008a945c098c48",
+   "size": 39016
+  },
+  "_internal/webview/lib/pywebview-android.jar": {
+   "sha256": "3f9d3eeeda09ce58badbd742a981a463c067c339c8b4e70b404c00ebb4ec73a3",
+   "size": 14309
+  },
+  "_internal/webview/lib/runtimes/win-arm64/native/WebView2Loader.dll": {
+   "sha256": "0937030efc718f3da77c5e0978fb5046e381d0bb7b01acaad31a535a1b588a33",
+   "size": 147016
+  },
+  "_internal/webview/lib/runtimes/win-x64/native/WebView2Loader.dll": {
+   "sha256": "eb5335edeaa6f2122c044e82aab2351dc8c9b4e0fe5e578c71922fb61be285e7",
+   "size": 161864
+  },
+  "_internal/webview/lib/runtimes/win-x86/native/WebView2Loader.dll": {
+   "sha256": "04814b2c59314c6452d61b821a4a3a5c5f8e8577b55b985f6a7a4b59f8907ec5",
+   "size": 121928
+  },
+  "_internal/webview/lib/WebBrowserInterop.x64.dll": {
+   "sha256": "f6a646470f0e1058224a52e8e2e217501dca46939b30bfc9a5dd4dcdd43f088d",
+   "size": 7168
+  },
+  "_internal/webview/lib/WebBrowserInterop.x86.dll": {
+   "sha256": "4e527297fbea7c5a0419f3a6af307c2681787beb0bf0ef3fea849a7fd85a08dc",
+   "size": 7168
+  },
   "_internal/winrt/_winrt.cp315-win_amd64.pyd": {
    "sha256": "e2c961a62bb213b9b2b015fc611c0d21c621c743ebdfe72b0ed337951caea160",
    "size": 566272
@@ -299,8 +411,8 @@
    "size": 120
   },
   "_internal/zapordi/__main__.pyc": {
-   "sha256": "d306372563b63e23f5dd330c4f8307ace82fbac22faf716178738098371f0a21",
-   "size": 5463
+   "sha256": "c7bf5a3c1311cd0f28a3d68afb2224af08a1528722c072991722c45b7655ce83",
+   "size": 6697
   },
   "_internal/zapordi/config.pyc": {
    "sha256": "124aae2beafe48e33bd2d13aecf7b8e96ab5a770f667e82bf37c079defb36c54",
@@ -319,15 +431,15 @@
    "size": 11934
   },
   "_internal/zapordi/launcher.pyc": {
-   "sha256": "28869d3667a3638bc2b432b641a3d0ae41011bfa490cc69a116d0df4797adfaf",
-   "size": 3127
+   "sha256": "388213ec5ee4c0679ae53b6b46f4eec21af5b70af4b61d127f9e0b5da534361b",
+   "size": 2863
   },
   "_internal/zapordi/pairing.pyc": {
    "sha256": "c5c769a7be6839039d8c2506618259c6746cdce3f354bcf24ea5de22de6ebb03",
    "size": 5187
   },
   "_internal/zapordi/release.json": {
-   "sha256": "47c88558dc1e35fc1166e56c0942a57d307065aa78aaf8acf07b33321428568a",
+   "sha256": "d9170ff69d013ddca5a9f883d89ef1b1abaad920178e522d27ebaf916c6f076c",
    "size": 94
   },
   "_internal/zapordi/server.pyc": {
@@ -363,8 +475,8 @@
    "size": 6921
   },
   "_internal/zapordi/web/pc.html": {
-   "sha256": "b1083fb20f23d04781812a7c4b497226dfaee626b9535d3b6d2708e584538079",
-   "size": 4666
+   "sha256": "e060ad7b4a394372176956602524c6e271853e8eb8eda23060544da050692fe6",
+   "size": 4833
   },
   "_internal/zapordi/web/style.css": {
    "sha256": "a0cdcaf96fe23891410df9610d85a4e302a6784e3cafdb99afd865087656295f",
@@ -374,9 +486,13 @@
    "sha256": "41232d5e24427e3d6565404a78649911d40592e46351cc7ce5f66c2915277dad",
    "size": 2600
   },
+  "_internal/zapordi/window.pyc": {
+   "sha256": "f20bf78760c5a2868b4aa1008751625f446a61596de15fd13d14906ead6c48af",
+   "size": 6013
+  },
   "Zapordi.exe": {
-   "sha256": "6132896b072ddb74925ca19524eea53f42db24d24ef73c4c660ae49bdd0e9504",
-   "size": 5761685
+   "sha256": "32c19dee9f9f663e12782e06c86942aa848b330305cbd6e0bcd8712beef65745",
+   "size": 6370696
   }
  }
 }
