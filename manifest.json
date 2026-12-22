@@ -1,6 +1,6 @@
 {
- "version": "1.2.2",
- "notes": "Les mises à jour sont détectées sans délai, et l'écran distingue la version du PC de celle de l'application. Inclut le démarrage de Tailscale avec Zapordi.",
+ "version": "1.3.0",
+ "notes": "Contrôle simplifié : l'écran du PC prend toute la place et se touche comme une appli. Retour, Démarrer, Souris, Clavier et Plus sur une seule ligne. Choisir une fenêtre ou une application affiche directement l'écran.",
  "files": {
   "_internal/_asyncio.pyd": {
    "sha256": "fb0768cc8b00cee43638bea2770cae08f2076298ec3db07634818448b6ad67c9",
@@ -99,7 +99,7 @@
    "size": 10752
   },
   "_internal/Desinstaller.exe": {
-   "sha256": "9a74661d2fe416b688937cea6cfa189de87f04d04189cf584c04e078b339569a",
+   "sha256": "31d752c9d3c9dd53acedec31948fe2118cbc9403488212f7240538be4e2f8e31",
    "size": 51200
   },
   "_internal/libcrypto-3.dll": {
@@ -439,7 +439,7 @@
    "size": 5187
   },
   "_internal/zapordi/release.json": {
-   "sha256": "8c4e19814b8881f9fefc02450200b3989d4fcb529d53548d5fc7ff8608e9b271",
+   "sha256": "789f24fc0066cb6b12d00580d36c24ce3d779d0daad94791f34cbef937f8a0be",
    "size": 94
   },
   "_internal/zapordi/server.pyc": {
@@ -459,8 +459,8 @@
    "size": 24917
   },
   "_internal/zapordi/web/app.js": {
-   "sha256": "c72d9a5afbeb8c1fabc49fef7f86c92971bee703a41611a94f2e197280bc3f20",
-   "size": 35992
+   "sha256": "6d5f669a3d6242c42da7f29e387b6eae503a6dc676a51481868a5f92c3f5b324",
+   "size": 40193
   },
   "_internal/zapordi/web/fonts/OFL.txt": {
    "sha256": "472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb",
@@ -475,16 +475,16 @@
    "size": 35348
   },
   "_internal/zapordi/web/index.html": {
-   "sha256": "1cfa2ba694be872ea3d2f535059c6268adc9742c91983b634fbf7e4bd989c09e",
-   "size": 6921
+   "sha256": "3970c697365eedd30aa48d21a4018740764ce8d1bd34dc741e8ce08bf5cca3b6",
+   "size": 8014
   },
   "_internal/zapordi/web/pc.html": {
    "sha256": "8e3f0c0048812f6be5841cf974c22ab4080f3a395bc415503ae0e7e0020f82ea",
    "size": 7118
   },
   "_internal/zapordi/web/style.css": {
-   "sha256": "a0cdcaf96fe23891410df9610d85a4e302a6784e3cafdb99afd865087656295f",
-   "size": 14074
+   "sha256": "feebca569179eddc3ea322f6f257cc67fef6a6fa0401a84006e5fa49566bf55c",
+   "size": 14161
   },
   "_internal/zapordi/web/update.js": {
    "sha256": "876e1eb5941d07ceb24df6af85fb54e7bca96fe9891a77349467815ded46556c",

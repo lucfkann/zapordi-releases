@@ -110,7 +110,10 @@ function go(name) {
   send({ cmd: "watch", tab: name });
   if (name === "apps" && !apps.length) send({ cmd: "apps", refresh: false });
   if (name === "files" && !shown) openFolder(null);
+  if (name !== "control" && opened("with-keys")) setKeys(false);
   updateScreen();
+  const seen = Number(localStorage.getItem("tips") || 0);
+  if (name === "control" && seen < 3) { localStorage.setItem("tips", seen + 1); explain(); }
 }
 for (const button of document.querySelectorAll("[data-go]")) button.onclick = () => go(button.dataset.go);
 
@@ -208,7 +211,7 @@ function renderWindows(windows) {
       const act = action => () => { buzz(); send({ cmd: "window", id: win.id, action }); };
       const detail = win.app + (win.active ? ", au premier plan" : win.minimized ? ", réduite" : "");
       return element("div", { className: "item" + (win.active ? " current" : "") },
-        element("button", { type: "button", onclick: act("focus") }, win.title, element("small", { textContent: detail })),
+        element("button", { type: "button", onclick: () => { act("focus")(); showPc(); } }, win.title, element("small", { textContent: detail })),
         iconButton("minimize", `Réduire ${win.title}`, act("minimize"), "side"),
         win.maximized ? iconButton("restore", `Taille normale ${win.title}`, act("restore"), "side")
                       : iconButton("maximize", `Agrandir ${win.title}`, act("maximize"), "side"),
@@ -237,10 +240,10 @@ function renderApps() {
     }, "side star");
     star.setAttribute("aria-pressed", favorites.has(app.id));
     return element("div", { className: "item" },
-      element("button", { type: "button", textContent: app.name, onclick: () => { buzz(); send({ cmd: "launch", id: app.id }); flash("Lancement…"); } }), star);
+      element("button", { type: "button", textContent: app.name, onclick: () => { buzz(); send({ cmd: "launch", id: app.id }); showPc(); flash("Lancement…"); } }), star);
   }));
 }
-const openWeb = () => { const text = $("search").value.trim(); if (text) { send({ cmd: "web", text }); flash("Ouverture…"); } };
+const openWeb = () => { const text = $("search").value.trim(); if (text) { send({ cmd: "web", text }); showPc(); flash("Ouverture…"); } };
 $("search").oninput = renderApps;
 $("search").onkeydown = event => { if (event.key === "Enter") openWeb(); };
 $("web").onclick = openWeb;
@@ -458,7 +461,7 @@ $("typing").onkeydown = event => {
   if (event.key === "Backspace" && !$("typing").value) press("backspace");
 };
 
-// --- Pavé tactile ----------------------------------------------------------
+// --- Souris -----------------------------------------------------------------
 
 let motion = { move: [0, 0], scroll: [0, 0], point: null }, scheduled = false;
 /** Regroupe les mouvements : un seul envoi par image affichée. */
@@ -480,67 +483,55 @@ function flushMotion() {
 }
 const button = (name, action) => { flushMotion(); send({ cmd: "button", button: name, action }); };
 
-{
-  const pad = $("pad"), fingers = new Map();
-  let started = 0, travelled = 0, most = 0, lastTap = 0, dragging = false;
-  pad.onpointerdown = event => {
-    pad.setPointerCapture(event.pointerId);
-    fingers.set(event.pointerId, [event.clientX, event.clientY]);
-    if (fingers.size === 1) { started = event.timeStamp; travelled = 0; most = 0; }
-    most = Math.max(most, fingers.size);
-  };
-  pad.onpointermove = event => {
-    const before = fingers.get(event.pointerId);
-    if (!before) return;
-    const dx = event.clientX - before[0], dy = event.clientY - before[1];
-    fingers.set(event.pointerId, [event.clientX, event.clientY]);
-    travelled += Math.hypot(dx, dy);
-    if (travelled < 6) return;
-    if (most === 1) {
-      // Toucher puis glisser aussitôt : déplacer un objet.
-      if (!dragging && started - lastTap < 250) { dragging = true; button("left", "down"); }
-      const speed = 1.5 + Math.min(2, Math.hypot(dx, dy) / 12);
-      queue("move", dx * speed, dy * speed);
-    } else queue("scroll", -dx * 2, dy * 2);
-  };
-  pad.onpointerup = pad.onpointercancel = event => {
-    if (!fingers.delete(event.pointerId) || fingers.size) return;
-    if (dragging) { dragging = false; button("left", "up"); lastTap = 0; return; }
-    if (event.type === "pointerup" && travelled < 6 && event.timeStamp - started < 300) {
-      buzz();
-      button(most === 1 ? "left" : "right", "click");
-      lastTap = most === 1 ? event.timeStamp : 0;
-    }
-  };
-  for (const key of document.querySelectorAll("[data-button]")) {
-    key.onpointerdown = event => { key.setPointerCapture(event.pointerId); buzz(); button(key.dataset.button, "down"); };
-    key.onpointerup = key.onpointercancel = () => button(key.dataset.button, "up");
-    key.oncontextmenu = event => event.preventDefault();
-  }
-}
-
 // --- Écran en direct -------------------------------------------------------
 
-const view = { on: localStorage.getItem("screen") !== "off", sharp: localStorage.getItem("sharp") === "on", monitor: 0, scale: 1, x: 0, y: 0, cursor: null };
+// zoom : « fill » (agrandi pour remplir), « whole » (tout le bureau), « free » (réglé avec
+// deux doigts) ou « auto » : agrandi téléphone debout, entier téléphone couché. width : largeur affichée de l'image entière.
+const view = {
+  on: localStorage.getItem("screen") !== "off", sharp: localStorage.getItem("sharp") === "on",
+  mouse: localStorage.getItem("mouse") === "on", zoom: "auto",
+  monitor: 0, width: 0, x: 0, y: 0, cursor: null,
+};
 const canvas = $("canvas"), painter = canvas.getContext("2d");
+canvas.width = 0; // vide tant qu'aucune image n'est arrivée
+const opened = name => document.body.classList.contains(name);
 let screenSocket, screenRetry;
 
 function fit() {
   const box = $("screen"), w = box.clientWidth, h = box.clientHeight;
-  if (!canvas.width || !w) return null;
-  const base = Math.min(w / canvas.width, h / canvas.height) * view.scale;
-  const cw = canvas.width * base, ch = canvas.height * base;
+  if (!canvas.width || !w || !h) return null;
+  const ratio = canvas.width / canvas.height, whole = Math.min(w, h * ratio);
+  // Clavier ou options ouverts, la place manque : on garde la taille du texte plutôt que de tout réduire.
+  if (view.zoom !== "free" && !((opened("with-keys") || !$("extras").hidden) && view.width))
+    view.width = (view.zoom === "auto" ? h * ratio > w && !opened("theatre") : view.zoom === "fill")
+      ? Math.min(Math.max(w, h * ratio), whole * 3.5) : whole;
+  view.width = Math.min(whole * 8, Math.max(whole, view.width));
+  const cw = view.width, ch = cw / ratio;
   // Centré s'il y a de la place, sinon bloqué aux bords de l'image.
   view.x = cw <= w ? (w - cw) / 2 : Math.min(0, Math.max(w - cw, view.x));
   view.y = ch <= h ? (h - ch) / 2 : Math.min(0, Math.max(h - ch, view.y));
-  return { base, cw, ch };
+  return { cw, ch, w, h, whole };
 }
 function layout() {
   const size = fit();
   if (!size) return;
-  canvas.style.transform = `translate(${view.x}px,${view.y}px) scale(${size.base})`;
+  canvas.style.transform = `translate(${view.x}px,${view.y}px) scale(${size.cw / canvas.width})`;
   $("cursor").hidden = !view.cursor;
   if (view.cursor) $("cursor").style.transform = `translate(${view.x + view.cursor[0] * size.cw}px,${view.y + view.cursor[1] * size.ch}px)`;
+  const enlarged = size.cw > size.whole + 1;
+  $("zoom").hidden = !view.on || opened("theatre");
+  $("zoom").textContent = enlarged ? "Tout voir" : "Agrandir";
+}
+/** Déplace l'image pour garder la flèche visible. À « edge » = 0.5, elle est centrée. */
+function follow(edge) {
+  const size = fit();
+  if (!size || !view.cursor) return;
+  for (const [axis, length, room, at] of [["x", size.cw, size.w, view.cursor[0]], ["y", size.ch, size.h, view.cursor[1]]]) {
+    if (length <= room) continue;
+    const spot = view[axis] + at * length;
+    view[axis] += Math.min(room * (1 - edge), Math.max(room * edge, spot)) - spot;
+  }
+  layout();
 }
 function locate(clientX, clientY) {
   const box = $("screen").getBoundingClientRect(), size = fit();
@@ -555,15 +546,20 @@ function sendPoint(clientX, clientY) {
 
 function askFrame(ws) {
   if (ws !== screenSocket || ws.readyState !== WebSocket.OPEN) return;
-  const needed = $("screen").clientWidth * devicePixelRatio * view.scale;
-  ws.send(JSON.stringify({ monitor: view.monitor, width: Math.round(view.sharp ? Math.min(2560, Math.max(1280, needed)) : 960), quality: view.sharp ? 70 : 45 }));
+  // Paliers de 160 pixels, pour ne pas refaire l'image entière au moindre changement de zoom.
+  const needed = Math.ceil((view.width || $("screen").clientWidth) * devicePixelRatio / 160) * 160;
+  const width = view.sharp ? Math.min(2560, Math.max(1280, needed)) : Math.min(1440, Math.max(960, needed));
+  ws.send(JSON.stringify({ monitor: view.monitor, width, quality: view.sharp ? 70 : 45 }));
 }
 
 function updateScreen() {
   clearTimeout(screenRetry);
   const wanted = view.on && tab === "control" && !document.hidden && socket?.readyState === WebSocket.OPEN;
   $("screen").classList.toggle("off", !view.on);
-  $("show").setAttribute("aria-pressed", view.on);
+  $("show").setAttribute("aria-pressed", !view.on);
+  $("mouse").setAttribute("aria-pressed", view.mouse || !view.on);
+  $("mouse").disabled = !view.on;
+  if (!view.on) { view.cursor = null; $("cursor").hidden = $("zoom").hidden = true; $("notice").hidden = false; $("notice").textContent = "Image masquée. Glisse ici pour bouger la souris, touche pour cliquer."; }
   $("sharp").setAttribute("aria-pressed", view.sharp);
   $("sharp").disabled = $("theatre").disabled = !view.on;
   if (!wanted) { const old = screenSocket; screenSocket = null; old?.close(); return; }
@@ -588,8 +584,11 @@ function updateScreen() {
       } catch { /* image abîmée : la suivante la remplace */ }
     }
     $("notice").hidden = true;
+    const before = view.cursor, first = !view.width;
     view.cursor = cx === 65535 ? null : [cx / 65534, cy / 65534];
     layout();
+    const moved = view.cursor && (before?.[0] !== view.cursor[0] || before?.[1] !== view.cursor[1]);
+    if (first) follow(.5); else if (view.mouse && moved) follow(.25);
     askFrame(ws);
   };
   ws.onclose = () => {
@@ -599,14 +598,57 @@ function updateScreen() {
   };
 }
 
-$("show").onclick = () => { view.on = !view.on; localStorage.setItem("screen", view.on ? "on" : "off"); updateScreen(); };
-$("sharp").onclick = () => { view.sharp = !view.sharp; localStorage.setItem("sharp", view.sharp ? "on" : "off"); updateScreen(); };
-$("monitor").onclick = () => { view.monitor = (view.monitor + 1) % (state.monitors || 1); view.scale = 1; $("monitor").textContent = `Écran ${view.monitor + 1}`; };
+$("show").onclick = () => { view.on = !view.on; localStorage.setItem("screen", view.on ? "on" : "off"); closeExtras(); if (view.on) $("notice").textContent = "Connexion à l'écran…"; updateScreen(); };
+$("sharp").onclick = () => { view.sharp = !view.sharp; localStorage.setItem("sharp", view.sharp ? "on" : "off"); closeExtras(); updateScreen(); };
+$("monitor").onclick = () => { view.monitor = (view.monitor + 1) % (state.monitors || 1); view.width = 0; $("monitor").textContent = `Écran ${view.monitor + 1}`; closeExtras(); };
+$("zoom").onclick = () => {
+  const size = fit();
+  view.zoom = size && size.cw > size.whole + 1 ? "whole" : "fill";
+  view.width = 0;
+  layout(); follow(.5);
+};
+
+let tipTimer;
+function tip(text) {
+  $("tip").textContent = text;
+  $("tip").hidden = false;
+  clearTimeout(tipTimer);
+  tipTimer = setTimeout(() => { $("tip").hidden = true; }, 6000);
+}
+const explain = () => tip(view.mouse
+  ? "Glisse pour bouger la flèche, touche pour cliquer. Deux doigts : défiler ou zoomer. Appui long : clic droit."
+  : "Touche pour cliquer, glisse pour faire défiler. Deux doigts : zoomer. Appui long : clic droit.");
+$("mouse").onclick = () => {
+  view.mouse = !view.mouse;
+  localStorage.setItem("mouse", view.mouse ? "on" : "off");
+  updateScreen(); explain();
+  if (view.mouse) follow(.5);
+};
+
+function closeExtras() { $("extras").hidden = true; $("extras-toggle").setAttribute("aria-pressed", "false"); }
+function setKeys(on) {
+  document.body.classList.toggle("with-keys", on);
+  $("keys-toggle").setAttribute("aria-pressed", on);
+  closeExtras();
+  $("tip").hidden = true;
+  if (on) $("typing").focus(); else { $("typing").blur(); resetTyping(); clearMods(); }
+}
+$("keys-toggle").onclick = $("theatre-keys").onclick = () => setKeys(!opened("with-keys"));
+$("extras-toggle").onclick = () => {
+  const show = $("extras").hidden;
+  if (show) setKeys(false);
+  $("extras").hidden = !show;
+  $("extras-toggle").setAttribute("aria-pressed", show);
+};
+for (const key of $("extras").querySelectorAll("[data-key]")) key.addEventListener("click", closeExtras);
+
+/** Montre l'écran du PC après avoir choisi une fenêtre ou une application. */
+function showPc() { if (view.on) go("control"); }
 
 function setTheatre(on) {
   document.body.classList.toggle("theatre", on);
-  document.body.classList.remove("with-keys");
-  view.scale = 1;
+  setKeys(false);
+  view.width = 0; view.zoom = "auto";
   layout();
 }
 $("theatre").onclick = async () => {
@@ -614,22 +656,40 @@ $("theatre").onclick = async () => {
   try { await document.documentElement.requestFullscreen(); await screen.orientation.lock("landscape"); } catch { /* absent sur iPhone */ }
 };
 $("leave").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); setTheatre(false); };
-$("theatre-keys").onclick = () => { if (document.body.classList.toggle("with-keys")) $("typing").focus(); };
-document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) setTheatre(false); });
-new ResizeObserver(layout).observe($("screen"));
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && opened("theatre")) setTheatre(false); });
+{
+  let height = 0, width = 0;
+  new ResizeObserver(() => {
+    const now = $("screen").clientHeight, changed = now && now !== height;
+    if (now && $("screen").clientWidth !== width) { view.zoom = "auto"; view.width = 0; width = $("screen").clientWidth; } // téléphone tourné
+    height = now;
+    layout();
+    if (changed) follow(opened("with-keys") || !$("extras").hidden ? .5 : .15);
+  }).observe($("screen"));
+}
 
 {
-  // Toucher : clic. Appui long : clic droit. Appui long puis glisser : déplacer.
-  // Glisser : défiler. Deux doigts : zoomer et se déplacer dans l'image.
+  // Les mêmes gestes dans les deux modes. Toucher : clic. Appui long : clic droit.
+  // Appui long puis glisser : déplacer. Glisser : défiler, ou bouger la flèche en mode souris.
+  // Glisser sur le côté fait passer d'un bord à l'autre de l'écran agrandi.
   const box = $("screen"), fingers = new Map();
   let mode = null, start, hold, lastTap = { time: 0, at: [0, 0] }, pinch;
   const near = (a, b, limit) => Math.hypot(a[0] - b[0], a[1] - b[1]) < limit;
+  const byMouse = () => view.mouse || !view.on;
+  const aim = at => { if (!byMouse()) sendPoint(...at); };
   const pinchState = () => {
     const [a, b] = [...fingers.values()], r = box.getBoundingClientRect();
     return { gap: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2 - r.left, y: (a[1] + b[1]) / 2 - r.top };
   };
+  const moveBy = (dx, dy) => {
+    const speed = 1.5 + Math.min(2, Math.hypot(dx, dy) / 12);
+    queue("move", dx * speed, dy * speed);
+  };
   box.onpointerdown = event => {
+    if (event.target === $("zoom")) return;
     box.setPointerCapture(event.pointerId);
+    $("tip").hidden = true;
+    closeExtras();
     const at = [event.clientX, event.clientY];
     fingers.set(event.pointerId, at);
     clearTimeout(hold);
@@ -638,39 +698,58 @@ new ResizeObserver(layout).observe($("screen"));
       hold = setTimeout(() => { if (mode === "touch") { mode = "held"; buzz(); } }, 450);
     } else if (fingers.size === 2) {
       if (mode === "drag") button("left", "up");
-      mode = "pinch"; pinch = pinchState();
+      pinch = pinchState();
+      mode = byMouse() ? "two" : "pinch";
     }
   };
   box.onpointermove = event => {
     const before = fingers.get(event.pointerId);
     if (!before) return;
-    const at = [event.clientX, event.clientY];
+    const at = [event.clientX, event.clientY], dx = at[0] - before[0], dy = at[1] - before[1];
     fingers.set(event.pointerId, at);
+    if (fingers.size === 2 && mode === "two") {
+      // Doigts qui s'écartent : zoomer. Doigts qui avancent ensemble : défiler.
+      const now = pinchState();
+      if (view.on && Math.abs(now.gap - pinch.gap) > 28) { mode = "pinch"; pinch = now; }
+      else if (Math.hypot(now.x - pinch.x, now.y - pinch.y) > 12) mode = "wheel";
+      return;
+    }
+    if (mode === "wheel") return queue("scroll", -dx * 1.5, dy * 1.5);
     if (mode === "pinch" && fingers.size === 2) {
-      const now = pinchState(), scale = Math.min(6, Math.max(1, view.scale * now.gap / pinch.gap)), ratio = scale / view.scale;
+      const now = pinchState(), size = fit();
+      if (!size) return;
+      const width = Math.min(size.whole * 8, Math.max(size.whole, view.width * now.gap / pinch.gap)), ratio = width / view.width;
       view.x = now.x - (pinch.x - view.x) * ratio;
       view.y = now.y - (pinch.y - view.y) * ratio;
-      view.scale = scale; pinch = now;
+      view.zoom = "free"; view.width = width; pinch = now;
       return layout();
     }
-    if ((mode === "touch" || mode === "held") && !near(at, start, 10)) {
+    if ((mode === "touch" || mode === "held") && !near(at, start, byMouse() ? 5 : 10)) {
       clearTimeout(hold);
-      sendPoint(...start);
-      if (mode === "held") { mode = "drag"; button("left", "down"); } else mode = "scroll";
+      if (mode === "held") { aim(start); mode = "drag"; button("left", "down"); }
+      else if (byMouse()) mode = "move";
+      else {
+        const size = fit(), sideways = Math.abs(at[0] - start[0]) > Math.abs(at[1] - start[1]);
+        mode = sideways && size && size.cw > size.w + 1 ? "pan" : "scroll";
+        if (mode === "scroll") aim(start);
+      }
     }
-    if (mode === "drag") queue("point", ...at);
-    if (mode === "scroll") queue("scroll", -(at[0] - before[0]) * 3, (at[1] - before[1]) * 3);
+    if (mode === "move" || (mode === "drag" && byMouse())) moveBy(dx, dy);
+    else if (mode === "drag") queue("point", ...at);
+    else if (mode === "scroll") queue("scroll", -dx * 3, dy * 3);
+    else if (mode === "pan") { view.x += dx * 1.3; layout(); }
   };
   box.onpointerup = box.onpointercancel = event => {
     if (!fingers.delete(event.pointerId)) return;
     clearTimeout(hold);
     const done = event.type === "pointerup";
     if (mode === "drag") button("left", "up");
-    else if (mode === "held" && done) { sendPoint(...start); button("right", "click"); }
+    else if (mode === "two" && done) { buzz(); button("right", "click"); }
+    else if (mode === "held" && done) { aim(start); button("right", "click"); }
     else if (mode === "touch" && done) {
       // Deuxième toucher rapproché : même point exact, pour que Windows voie un double-clic.
       const again = event.timeStamp - lastTap.time < 400 && near(start, lastTap.at, 24);
-      if (!again) { sendPoint(...start); lastTap.at = start; }
+      if (!again) { aim(start); lastTap.at = start; }
       lastTap.time = event.timeStamp;
       buzz(); button("left", "click");
     }

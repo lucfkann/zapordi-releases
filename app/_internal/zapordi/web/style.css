@@ -125,25 +125,28 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 36px; border: 0; bord
 .item .star[aria-pressed=true] { color: var(--etat); }
 #windows, #apps { margin-top: 14px; }
 
-/* Contrôle */
-section[data-tab=control] { display: flex; flex-direction: column; gap: 10px; padding-top: 0; padding-bottom: 14px; overflow: hidden; }
-#screen { position: relative; flex: none; aspect-ratio: 16 / 10; max-height: 45%; margin: 0 -16px; overflow: hidden; background: var(--tranche); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* Contrôle : l'écran du PC prend toute la place, les commandes tiennent sur une ligne. */
+section[data-tab=control] { display: flex; flex-direction: column; gap: 8px; padding: 0 0 8px; overflow: hidden; }
+#screen { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--tranche); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#screen.off #canvas { display: none; }
 #cursor { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border: 3px solid #1b2a63; border-radius: 50%; background: #ffd25e; pointer-events: none; }
-#notice { position: absolute; inset: 0; margin: 0; padding: 0 24px; display: grid; place-items: center; text-align: center; color: var(--texte); pointer-events: none; }
-#screen.off { display: none; }
-#screen-options button { min-height: 44px; }
-#pad { flex: 1; min-height: 60px; display: grid; place-items: center; border-radius: 22px; background: var(--creux); box-shadow: inset 0 4px 0 color-mix(in srgb, var(--tranche) 55%, transparent); touch-action: none; user-select: none; -webkit-user-select: none; }
-#pad p { margin: 0; padding: 8px 20px; color: var(--discret); text-align: center; font-size: 14px; pointer-events: none; }
-#clicks button { flex-basis: 0; touch-action: none; }
-.keys { display: flex; gap: 6px; overflow-x: auto; margin: 10px -16px 0; padding: 0 16px 5px; scrollbar-width: none; }
+#notice { position: absolute; inset: 0; margin: 0; padding: 0 24px; display: grid; place-items: center; text-align: center; color: #f4f1e8; pointer-events: none; }
+#tip { position: absolute; left: 12px; right: 12px; bottom: 66px; margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--os); color: var(--encre); font-size: 15px; font-weight: 500; text-align: center; text-wrap: balance; pointer-events: none; }
+#zoom { position: absolute; right: 12px; bottom: 14px; min-height: 42px; }
+#tools { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 0 10px 4px; }
+#tools button { min-height: 54px; padding: 6px 0; display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 13px; }
+#extras { flex: none; gap: 10px 8px; padding: 4px 12px 6px; max-height: 60%; overflow-y: auto; }
+#keyboard { display: none; flex: none; padding: 0 12px; }
+.with-keys #keyboard { display: block; }
+.with-keys nav { display: none; }
+.keys { display: flex; gap: 6px; overflow-x: auto; margin: 10px -12px 0; padding: 0 12px 5px; scrollbar-width: none; }
 .keys button { flex: none; min-height: 44px; min-width: 46px; padding: 6px 12px; }
 #theatre-bar { display: none; }
-.theatre header, .theatre nav, .theatre #screen-options, .theatre #pad, .theatre #clicks, .theatre #keyboard { display: none; }
+.theatre header, .theatre nav, .theatre #tools, .theatre #extras { display: none; }
 .theatre section[data-tab=control] { padding: 0; gap: 0; }
-.theatre #screen { flex: 1; margin: 0; max-height: none; aspect-ratio: auto; min-height: 0; }
 .theatre #theatre-bar { display: flex; gap: 8px; position: absolute; right: 12px; top: calc(12px + env(safe-area-inset-top)); opacity: .85; z-index: 1; }
-.theatre.with-keys #keyboard { display: block; padding: 8px 16px; }
+.theatre #keyboard { padding: 8px 16px; }
 
 /* Fichiers */
 #upload { margin-top: 4px; }
@@ -184,9 +187,7 @@ nav button.news::after { content: ""; position: absolute; top: 7px; right: calc(
   header { padding: 6px 18px 4px; }
   #remote { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 24px; }
   #ring { grid-column: 2; grid-row: 1 / 3; width: 210px; }
-  body:not(.theatre) #screen { max-height: 50%; }
-  #pad p, body:not(.theatre) #clicks { display: none; }
-  nav button { min-height: 44px; }
+  nav button, #tools button { min-height: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   button { transition: transform 60ms, box-shadow 60ms; }
