@@ -1,6 +1,6 @@
 {
- "version": "1.1.0",
- "notes": "Une vraie fenêtre Zapordi à la place de l'onglet du navigateur, et un installateur pour Windows.",
+ "version": "1.2.0",
+ "notes": "Tailscale relie maintenant le PC et le téléphone partout, et s'installe avec Zapordi. Première version de l'application Android.",
  "files": {
   "_internal/_asyncio.pyd": {
    "sha256": "fb0768cc8b00cee43638bea2770cae08f2076298ec3db07634818448b6ad67c9",
@@ -99,7 +99,7 @@
    "size": 10752
   },
   "_internal/Desinstaller.exe": {
-   "sha256": "30675c36689106091cf76e9ab756a986dff9cbe0fe054f47552141b2e5ad979a",
+   "sha256": "06928b834f53261d528b0474d2d1dbd5eac71f73b3d18202d4602992cb8d3663",
    "size": 51200
   },
   "_internal/libcrypto-3.dll": {
@@ -411,8 +411,8 @@
    "size": 120
   },
   "_internal/zapordi/__main__.pyc": {
-   "sha256": "c7bf5a3c1311cd0f28a3d68afb2224af08a1528722c072991722c45b7655ce83",
-   "size": 6697
+   "sha256": "6c71cd73f9554298ff123d7aaab4d58c08282c78b086b671e52c6f76e0e1a45f",
+   "size": 6862
   },
   "_internal/zapordi/config.pyc": {
    "sha256": "124aae2beafe48e33bd2d13aecf7b8e96ab5a770f667e82bf37c079defb36c54",
@@ -439,24 +439,28 @@
    "size": 5187
   },
   "_internal/zapordi/release.json": {
-   "sha256": "d9170ff69d013ddca5a9f883d89ef1b1abaad920178e522d27ebaf916c6f076c",
+   "sha256": "ce1772c690c2456e7b420223158848e47f87cc2880a56abf8ab38c871dba54f8",
    "size": 94
   },
   "_internal/zapordi/server.pyc": {
-   "sha256": "83232486f66b3bd58a4c34e5c999af47cd02163165c67e8f861018d975f2f253",
-   "size": 40611
+   "sha256": "261e60acb79f495e1b677616c7198ac6778d689fe30e750a030ad060fa37a34c",
+   "size": 39649
   },
   "_internal/zapordi/system.pyc": {
    "sha256": "27f31b3cb02d5ede1f2e7e78b8090c7d8f47ca54c4a1fd480f32b14c99d4ed86",
    "size": 8630
+  },
+  "_internal/zapordi/tailscale.pyc": {
+   "sha256": "053310a2f4d8c27622e62683c4e000dd9cece099e3593cba023297a1698483e8",
+   "size": 14455
   },
   "_internal/zapordi/updater.pyc": {
    "sha256": "f6b43c9036b5507dff54bfdc8f28d18a110ff26065daa9da932761e2b6b5079a",
    "size": 23317
   },
   "_internal/zapordi/web/app.js": {
-   "sha256": "0f20af4956881d20601f9695c0283279124db0e33c6f9d353473a025c56e27c5",
-   "size": 35997
+   "sha256": "c72d9a5afbeb8c1fabc49fef7f86c92971bee703a41611a94f2e197280bc3f20",
+   "size": 35992
   },
   "_internal/zapordi/web/fonts/OFL.txt": {
    "sha256": "472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb",
@@ -475,8 +479,8 @@
    "size": 6921
   },
   "_internal/zapordi/web/pc.html": {
-   "sha256": "e060ad7b4a394372176956602524c6e271853e8eb8eda23060544da050692fe6",
-   "size": 4833
+   "sha256": "d50707c2e78a214a6542c768e7f62244262b31d6949e8635617b0c5dbc807f7b",
+   "size": 7033
   },
   "_internal/zapordi/web/style.css": {
    "sha256": "a0cdcaf96fe23891410df9610d85a4e302a6784e3cafdb99afd865087656295f",

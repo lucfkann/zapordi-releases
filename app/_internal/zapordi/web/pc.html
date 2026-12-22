@@ -15,12 +15,18 @@
   #led { margin: 0 auto 18px; }
   #qr { aspect-ratio: 1; background: #fff; border-radius: 22px; overflow: hidden; }
   #qr svg { width: 100%; height: 100%; }
-  #shell label { display: block; margin: 20px 0 6px; font-weight: 650; }
-  select { width: 100%; min-height: 48px; padding: 8px 12px; font: inherit; color: inherit; background: var(--creux); border: 0; border-radius: 14px; }
   #brand { margin: 20px 0 0; text-align: center; font-size: 26px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
   article { flex: 1 1 340px; max-width: 460px; }
   h1 { font-size: 40px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin: 0 0 18px; text-wrap: balance; }
+  article section { display: block; padding: 0; margin: 0; overflow: visible; }
   article p { margin: 0 0 12px; }
+  article ol { margin: 0 0 14px; padding-left: 1.3em; }
+  article ol li { display: list-item; min-height: 0; margin: 0 0 8px; border: 0; font-weight: 400; }
+  article ol b { font-weight: 650; overflow-wrap: anywhere; }
+  #qr:empty { background: var(--creux); }
+  progress { display: block; width: 100%; height: 14px; margin: 18px 0; accent-color: var(--corail); }
+  #setup-error { font-weight: 650; }
+  #setup-action { width: 100%; min-height: 56px; margin-top: 8px; cursor: pointer; }
   .muted { color: var(--discret); }
   ul { list-style: none; margin: 0; }
   ul.list { padding: 2px 10px 2px 16px; }
@@ -35,14 +41,24 @@
   <div id="shell">
     <div id="led"></div>
     <div id="qr"></div>
-    <label for="network">Réseau</label>
-    <select id="network"></select>
     <p id="brand">Zapordi</p>
   </div>
   <article>
-    <h1>Scanne ce code avec ton téléphone</h1>
-    <p>Le téléphone doit être sur le même Wi-Fi que ce PC. Ajoute ensuite la page à l'écran d'accueil pour l'ouvrir comme une application.</p>
-    <p class="muted">Le code sert une seule fois et se renouvelle tout seul. Si la page ne s'ouvre pas, autorise Zapordi sur les réseaux privés dans le pare-feu Windows.</p>
+    <section id="setup" hidden>
+      <h1 id="setup-title"></h1>
+      <p id="setup-text"></p>
+      <progress id="setup-progress" max="100" hidden></progress>
+      <p id="setup-error" role="alert" hidden></p>
+      <button id="setup-action" class="main-action" type="button" hidden></button>
+    </section>
+    <section id="scan" hidden>
+      <h1>Scanne ce code avec ton téléphone</h1>
+      <ol>
+        <li>Installe Tailscale sur le téléphone et connecte-toi avec le même compte que sur ce PC.</li>
+        <li>Scanne avec l'application Zapordi (Android, sur <b>github.com/lucfkann/zapordi-releases</b>) ou avec l'appareil photo (iPhone).</li>
+      </ol>
+      <p class="muted">Le code sert une seule fois et se renouvelle tout seul. Si rien ne s'ouvre, autorise Zapordi dans le pare-feu Windows.</p>
+    </section>
     <h2>Téléphones associés</h2>
     <ul id="devices" class="list"></ul>
     <h2>Mise à jour</h2>
@@ -54,20 +70,40 @@
 const $ = id => document.getElementById(id);
 const api = (path, method = "GET") =>
   fetch(path, { method, headers: { "X-Zapordi": "1" } }).then(r => r.json());
-let links = [], count = null;
+let count = null, ready = false;
 
-function showQr() {
-  const link = links.find(l => l.ip === $("network").value);
-  // SVG produit par l'application elle-même, sans texte venant de l'extérieur.
-  $("qr").innerHTML = link ? link.svg : "";
-}
+const SETUP = {
+  absent: ["Installe Tailscale pour continuer", "Zapordi s'en sert pour relier ton PC et ton téléphone, où que tu sois, par une liaison privée et chiffrée. C'est gratuit. Zapordi le télécharge sur le site officiel (environ 170 Mo), puis Windows te demande l'autorisation de l'installer.", "Installer Tailscale", "install"],
+  download: ["Téléchargement de Tailscale", "Tu peux continuer à utiliser ton PC pendant ce temps."],
+  install: ["Installation de Tailscale", "Accepte la demande d'autorisation de Windows."],
+  login: ["Connecte ce PC à Tailscale", "La page de connexion s'ouvre dans ton navigateur. Crée un compte gratuit ou connecte-toi : il faudra utiliser le même sur le téléphone.", "Se connecter", "connect"],
+  stopped: ["Tailscale est en pause", "Réactive-le pour que ton téléphone puisse joindre ce PC.", "Réactiver Tailscale", "connect"],
+  connect: ["Connexion à Tailscale", "Termine la connexion dans ton navigateur. Le QR code apparaîtra ici ensuite."],
+};
 
 async function renew() {
-  const chosen = $("network").value;
-  links = (await api("/pc/code", "POST")).links;
-  $("network").replaceChildren(...links.map(l => new Option(`${l.label} – ${l.ip}`, l.ip)));
-  if (links.some(l => l.ip === chosen)) $("network").value = chosen;
-  showQr();
+  if (!ready) return;
+  // SVG produit par l'application elle-même, sans texte venant de l'extérieur.
+  $("qr").innerHTML = (await api("/pc/code", "POST")).svg || "";
+}
+
+function showNetwork(network) {
+  const was = ready;
+  ready = network.state === "ready";
+  $("scan").hidden = !ready;
+  $("setup").hidden = ready;
+  if (ready) return was ? null : renew();
+  $("qr").replaceChildren();
+  const [title, text, label, action] = SETUP[network.state];
+  $("setup-title").textContent = title;
+  $("setup-text").textContent = text;
+  $("setup-progress").hidden = network.state !== "download";
+  $("setup-progress").value = network.percent || 0;
+  $("setup-error").hidden = !network.error;
+  $("setup-error").textContent = network.error || "";
+  $("setup-action").hidden = !label;
+  $("setup-action").textContent = label || "";
+  $("setup-action").onclick = async () => { await api("/pc/network/" + action, "POST"); refresh(); };
 }
 
 function renderDevices(devices) {
@@ -99,6 +135,7 @@ const showUpdate = update => {
 let last = "";
 async function refresh() {
   try {
+    await showNetwork(await api("/pc/network"));
     const devices = await api("/pc/devices"), text = JSON.stringify(devices);
     if (text !== last) { last = text; renderDevices(devices); }
     if (count !== null && devices.length > count) await renew();
@@ -107,8 +144,7 @@ async function refresh() {
   } catch { /* application fermée : on réessaie */ }
 }
 
-$("network").onchange = showQr;
-renew(); refresh();
+refresh();
 setInterval(refresh, 2000);
 setInterval(renew, 240000);
 </script>

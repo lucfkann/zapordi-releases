@@ -754,7 +754,7 @@ async function start() {
       }
     } catch {
       setStatus("PC injoignable", true);
-      return showMessage("L'association a échoué. Vérifie que le téléphone est sur le même Wi-Fi que le PC, puis scanne à nouveau le code.");
+      return showMessage("L'association a échoué. Vérifie que Tailscale est connecté sur le téléphone, puis scanne à nouveau le code.");
     }
   }
   token = localStorage.getItem("token") || hash.get("t");
