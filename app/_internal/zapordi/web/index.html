@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#1b2a63" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#d9dff1" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zapordi">
+<title>Zapordi</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><i id="led"></i><span id="pc">Zapordi</span><span id="status" role="status">Connexion…</span></header>
+<div id="power" hidden><span></span><button type="button">Annuler</button></div>
+<p id="message" hidden></p>
+
+<main id="main" hidden>
+  <section data-tab="media">
+    <div id="remote">
+      <div id="now"></div>
+      <div id="sources" hidden></div>
+      <div id="ring">
+        <div id="dial">
+          <button type="button" id="louder" aria-label="Augmenter le volume"><svg viewBox="0 0 24 24"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></svg></button>
+          <button type="button" id="next" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M5 4v16l10-8zM16 4h3v16h-3z"/></svg></button>
+          <button type="button" id="previous" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M19 4v16L9 12zM5 4h3v16H5z"/></svg></button>
+          <button type="button" id="quieter" aria-label="Baisser le volume"><svg viewBox="0 0 24 24"><path d="M4 10h16v4H4z"/></svg></button>
+        </div>
+        <button type="button" id="toggle"></button>
+      </div>
+    </div>
+    <div id="volume"></div>
+    <h2>Volume par application</h2>
+    <div id="mixer"></div>
+    <h2>Sortie audio</h2>
+    <div id="outputs" class="list"></div>
+  </section>
+
+  <section data-tab="control" hidden>
+    <div id="screen"><canvas id="canvas"></canvas><i id="cursor" hidden></i><p id="notice">Écran masqué</p></div>
+    <div id="theatre-bar"><button type="button" id="leave">Quitter</button><button type="button" id="theatre-keys">Clavier</button></div>
+    <div class="row" id="screen-options">
+      <button type="button" id="show" aria-pressed="true">Écran</button>
+      <button type="button" id="monitor" hidden></button>
+      <button type="button" id="sharp" aria-pressed="false">Net</button>
+      <button type="button" id="theatre">Plein écran</button>
+    </div>
+    <div id="pad"><p>Glisse pour déplacer la souris, touche pour cliquer.<br>Deux doigts : défiler, ou clic droit.</p></div>
+    <div class="row" id="clicks">
+      <button type="button" data-button="left">Clic gauche</button>
+      <button type="button" data-button="right">Clic droit</button>
+    </div>
+    <div id="keyboard">
+      <input id="typing" placeholder="Écrire sur le PC" aria-label="Écrire sur le PC" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter">
+      <div class="keys" id="keys"></div>
+    </div>
+  </section>
+
+  <section data-tab="windows" hidden>
+    <div class="row">
+      <button type="button" data-key="win+d">Bureau</button>
+      <button type="button" data-key="win+tab">Vue d'ensemble</button>
+      <button type="button" data-key="alt+tab">Précédente</button>
+    </div>
+    <div id="windows" class="list"></div>
+  </section>
+
+  <section data-tab="apps" hidden>
+    <input id="search" type="search" placeholder="Application, site ou recherche" aria-label="Application, site ou recherche" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    <button type="button" id="web" class="wide" hidden></button>
+    <div id="apps" class="list"></div>
+    <button type="button" id="refresh" class="wide">Actualiser la liste</button>
+  </section>
+
+  <section data-tab="files" hidden>
+    <input id="picker" type="file" multiple hidden>
+    <button type="button" id="upload" class="wide main-action">Envoyer des fichiers</button>
+    <p id="destination"></p>
+    <div id="transfers" class="list"></div>
+    <div class="row" id="folder-bar" hidden>
+      <button type="button" id="up">Retour</button>
+      <button type="button" id="sort"></button>
+    </div>
+    <h2 id="folder">Fichiers du PC</h2>
+    <div id="files" class="list"></div>
+    <button type="button" id="more" class="wide" hidden>Afficher la suite</button>
+  </section>
+
+  <section data-tab="pc" hidden>
+    <button type="button" id="update-hint" class="wide main-action" hidden></button>
+    <dl id="stats"></dl>
+    <div id="brightness"></div>
+    <h2>Raccourcis</h2>
+    <div class="grid">
+      <button type="button" data-key="win+e">Explorateur</button>
+      <button type="button" data-key="win+i">Paramètres</button>
+      <button type="button" data-key="ctrl+shift+escape">Gestionnaire des tâches</button>
+      <button type="button" data-key="win+printscreen">Capture d'écran</button>
+      <button type="button" data-key="ctrl+win+left">Bureau virtuel précédent</button>
+      <button type="button" data-key="ctrl+win+right">Bureau virtuel suivant</button>
+    </div>
+    <h2>Presse-papiers</h2>
+    <textarea id="clip" rows="4" aria-label="Texte du presse-papiers" placeholder="Texte à échanger avec le PC"></textarea>
+    <div class="row">
+      <button type="button" id="clip-get">Lire celui du PC</button>
+      <button type="button" id="clip-set">Envoyer au PC</button>
+    </div>
+    <h2>Alimentation</h2>
+    <div class="grid">
+      <button type="button" data-power="lock">Verrouiller</button>
+      <button type="button" data-power="sleep">Mettre en veille</button>
+      <button type="button" data-power="screen_off" id="screen-off" hidden>Éteindre l'écran</button>
+      <button type="button" data-power="restart">Redémarrer</button>
+      <button type="button" data-power="shutdown">Éteindre</button>
+    </div>
+    <h2>Mise à jour</h2>
+    <div id="update"></div>
+  </section>
+</main>
+
+<nav id="nav" hidden>
+  <button type="button" data-go="media"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Média</button>
+  <button type="button" data-go="control"><svg viewBox="0 0 24 24"><path d="M5 2l14 11h-7l4 8-3 1-4-8-4 5z"/></svg>Contrôle</button>
+  <button type="button" data-go="windows"><svg viewBox="0 0 24 24"><path d="M3 4h12v3H8v8H3zm7 5h11v11H10z"/></svg>Fenêtres</button>
+  <button type="button" data-go="apps"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>Applis</button>
+  <button type="button" data-go="files"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v11H3z"/></svg>Fichiers</button>
+  <button type="button" data-go="pc"><svg viewBox="0 0 24 24"><path d="M2 4h20v13H2zm6 15h8v2H8z"/></svg>PC</button>
+</nav>
+<script src="/update.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

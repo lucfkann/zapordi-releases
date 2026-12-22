@@ -1,0 +1,382 @@
+{
+ "version": "1.0.0",
+ "notes": "Première version : média et volume, écran en direct, souris et clavier, fenêtres, applications, fichiers et mises à jour.",
+ "files": {
+  "_internal/_asyncio.pyd": {
+   "sha256": "fb0768cc8b00cee43638bea2770cae08f2076298ec3db07634818448b6ad67c9",
+   "size": 78048
+  },
+  "_internal/_bz2.pyd": {
+   "sha256": "2ae45b2ff932dc8a864c862d8150eb3f5b55e60e3e74ec554c4f52c4f1ad81e0",
+   "size": 86240
+  },
+  "_internal/_ctypes.pyd": {
+   "sha256": "8bb22628ae859877b1cf55381c1a8cf54bb0aa70c56295053bc3303262e21c87",
+   "size": 144096
+  },
+  "_internal/_decimal.pyd": {
+   "sha256": "93360ba1650bf5f1a673aac22d444ad2d33a039550926f325ad19dafd950e04c",
+   "size": 326368
+  },
+  "_internal/_elementtree.pyd": {
+   "sha256": "7176037f79c25da745403e0f9db184f0d2046eef84ce976c790ff684a202e610",
+   "size": 145632
+  },
+  "_internal/_hashlib.pyd": {
+   "sha256": "3cfb95355576805d6362b878d2207e254125887fce12ff8199becab34beb0694",
+   "size": 72928
+  },
+  "_internal/_lzma.pyd": {
+   "sha256": "d9033e94387aa70777d23514263d342486899256ffc14478be6bb1e6a0b05683",
+   "size": 171744
+  },
+  "_internal/_multiprocessing.pyd": {
+   "sha256": "df1c1a1226a481db6536b6ed697150bc6a34052e4c2cc2ddde59ebda84a68fd6",
+   "size": 38112
+  },
+  "_internal/_overlapped.pyd": {
+   "sha256": "077d6a9ce8a3d379a06d78ac4be2efcf35006fff6cd5be4cd5f574d83e7a9c01",
+   "size": 58080
+  },
+  "_internal/_queue.pyd": {
+   "sha256": "00206e5ea1be8b648ca07d1e68ee244a8d0ee1f4126661187dbe3551c68f6e3b",
+   "size": 36064
+  },
+  "_internal/_socket.pyd": {
+   "sha256": "ba52c110c0cbc429add306acccf86dd2f77c777a9db68df7cddfc4489e91bce7",
+   "size": 88288
+  },
+  "_internal/_ssl.pyd": {
+   "sha256": "a9c54ec4d115597880e0e44ff26b740328d0388a777dfb613d3aa2eb66b31e49",
+   "size": 200416
+  },
+  "_internal/_uuid.pyd": {
+   "sha256": "a3380826957922fae7350f5ea64fface688bf55c79e086823a4b1d50455a9bfa",
+   "size": 27872
+  },
+  "_internal/_wmi.pyd": {
+   "sha256": "0650bf237b3f556ba844ba372fef6de1b65d618a608014405360aef83f8a4e34",
+   "size": 39648
+  },
+  "_internal/_zstd.pyd": {
+   "sha256": "a977471edf7b6712a9e89ada98b79b1973c79740632f820b67365f242b5e05cc",
+   "size": 506592
+  },
+  "_internal/base_library.zip": {
+   "sha256": "b7d4160304f348bd2342531bde0f6608b6621271f70e930908b6b5d0701ecead",
+   "size": 1425082
+  },
+  "_internal/click-8.5.1.dist-info/INSTALLER": {
+   "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+   "size": 4
+  },
+  "_internal/click-8.5.1.dist-info/licenses/LICENSE.txt": {
+   "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+   "size": 1475
+  },
+  "_internal/click-8.5.1.dist-info/METADATA": {
+   "sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+   "size": 2567
+  },
+  "_internal/click-8.5.1.dist-info/RECORD": {
+   "sha256": "15472bd423ebbb93518890f7c1905552cb9c7716b5f621fd1bb3120481aafd60",
+   "size": 2534
+  },
+  "_internal/click-8.5.1.dist-info/WHEEL": {
+   "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db",
+   "size": 82
+  },
+  "_internal/libcrypto-3.dll": {
+   "sha256": "75495fe0e079ab00d49be740d3c710a0b94e3f74f9648cb7cc9f768fc7f52319",
+   "size": 6021880
+  },
+  "_internal/libffi-8.dll": {
+   "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+   "size": 39696
+  },
+  "_internal/libssl-3.dll": {
+   "sha256": "8957182a9c385bfd9f3f790921de2ddc614cf91f99edbed4e9e5446a46504e32",
+   "size": 1308920
+  },
+  "_internal/licences/anyio.txt": {
+   "sha256": "bda0c982edda1012a37615caec05f164382163027d9ca1520fd63d6627772b72",
+   "size": 1139
+  },
+  "_internal/licences/click.txt": {
+   "sha256": "95e61f54a9882775f0bc7d3cc4a27e8cfca17cf924f35d521f8e40f58d432c12",
+   "size": 1540
+  },
+  "_internal/licences/comtypes.txt": {
+   "sha256": "72bca342bcf598f4422dbb2bacb54fc9038f3ccfab4f999ac1394b4b5126c7bc",
+   "size": 1311
+  },
+  "_internal/licences/h11.txt": {
+   "sha256": "7d3441d247b8b2a3e1817478dae089257ae5be4ab62ff271d8cbc42dbc66614f",
+   "size": 1178
+  },
+  "_internal/licences/idna.txt": {
+   "sha256": "0eac02f904060617fa5e4372ea8176189d89751f14d9d5a0672625924d4d1b60",
+   "size": 1602
+  },
+  "_internal/licences/pillow.txt": {
+   "sha256": "92ed15e7ae46ed92015790f6314e22c6293877870e920c1346a328a8a4b97611",
+   "size": 76952
+  },
+  "_internal/licences/psutil.txt": {
+   "sha256": "9d310d6f1a10347ec3aaf609a2448b3695bc0523cef37de7cde31212ef5177f1",
+   "size": 1615
+  },
+  "_internal/licences/pycaw.txt": {
+   "sha256": "bae134e59d55b07fb4174f19800df0a4d45e585ababdfc5377c1448904d40562",
+   "size": 1139
+  },
+  "_internal/licences/pystray.txt": {
+   "sha256": "3077b61d4c781f56fa051a3e3b0051d9e33666d18e67bf35fcd9785c4da06ad4",
+   "size": 42875
+  },
+  "_internal/licences/Python.txt": {
+   "sha256": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68",
+   "size": 35407
+  },
+  "_internal/licences/segno.txt": {
+   "sha256": "dc2b15ff69ef357a160ef3cb2618ca46bb1474d116a1bb1d69123a990edd95a4",
+   "size": 1556
+  },
+  "_internal/licences/six.txt": {
+   "sha256": "6fa9afa263aef7ecbce85a0b3213f682536f58f651aecedb204c256233b6cceb",
+   "size": 1120
+  },
+  "_internal/licences/starlette.txt": {
+   "sha256": "065218ad5a1810ca1ef020f66778ab4469b821076ef399d8a86771cb650f62b6",
+   "size": 1593
+  },
+  "_internal/licences/typing_extensions.txt": {
+   "sha256": "d73fcad23ee24f71d97765ed131fcf1836ffc4dce367119706ddafb03423e979",
+   "size": 14022
+  },
+  "_internal/licences/uvicorn.txt": {
+   "sha256": "0a295f4c6da1505dfb2b3b573b5a56338b113652c674e462d12cea71f0b1316a",
+   "size": 1597
+  },
+  "_internal/licences/websockets.txt": {
+   "sha256": "fff8506b0a83d6af5bb09ef1ed918661956d8a8e6e617455cc8f948d5809e1aa",
+   "size": 1587
+  },
+  "_internal/licences/winrt-runtime.txt": {
+   "sha256": "9bf3c4ce2a81ccd4063d2759490621285965e9a85f48ef3507eaae76dfe3a031",
+   "size": 1297
+  },
+  "_internal/licences/winrt-Windows.Foundation.Collections.txt": {
+   "sha256": "07957c11efc4b8b2ec543095845a6d8099149c7ad07c1025f5082f212a24956f",
+   "size": 1367
+  },
+  "_internal/licences/winrt-Windows.Foundation.txt": {
+   "sha256": "2c25c8c0f63ace8fde90bee137f24b21946667d2d48018cd5a64f87957ccc13a",
+   "size": 1343
+  },
+  "_internal/licences/winrt-Windows.Media.Control.txt": {
+   "sha256": "3a2ef1d108f2d4f9088d64556bd9319d723fbf68108dcc98cc90c0f43c0375d9",
+   "size": 1349
+  },
+  "_internal/licences/winrt-Windows.Storage.Streams.txt": {
+   "sha256": "afc5b5e6fc386beec574aee275ab80bb32f2b872769919df9e69ca1daf534b6e",
+   "size": 1353
+  },
+  "_internal/PIL/_avif.cp315-win_amd64.pyd": {
+   "sha256": "4755f7f315c4e01cae29743755ce10886a6dbe3324f393f7dc0208ce502582f8",
+   "size": 7890944
+  },
+  "_internal/PIL/_imaging.cp315-win_amd64.pyd": {
+   "sha256": "c01521704ce6cb263f4dfe468c5d3971ad8529582f0b49504384b86558232d37",
+   "size": 2654208
+  },
+  "_internal/PIL/_imagingcms.cp315-win_amd64.pyd": {
+   "sha256": "51d17cd085006ee9d99875b2e7267486367a678a79130fd5a8af042433048cd4",
+   "size": 272384
+  },
+  "_internal/PIL/_imagingft.cp315-win_amd64.pyd": {
+   "sha256": "aaabde23591921b21cfccc58f48d92272aa3106b14880b6b658478696cfd747d",
+   "size": 2247168
+  },
+  "_internal/PIL/_imagingtk.cp315-win_amd64.pyd": {
+   "sha256": "5a66d631e2d4e1fcdffc83b39fd8d95cc9ffa0951016f6e8742b81748b639f96",
+   "size": 14336
+  },
+  "_internal/PIL/_webp.cp315-win_amd64.pyd": {
+   "sha256": "e95e28961248d258f6840d6c3d56e277548e84b3a8638036a7dc3f205734e2e4",
+   "size": 415744
+  },
+  "_internal/psutil/_psutil_windows.pyd": {
+   "sha256": "0035450801bd7d938e9e146c5ec28e619cb5a5f4a18cdc53ac7e9734c7f94f78",
+   "size": 70656
+  },
+  "_internal/pyexpat.pyd": {
+   "sha256": "2970cef7642e14721b4791bf40720d25f5c9fb8df4d78c725bd859391d6dec51",
+   "size": 215264
+  },
+  "_internal/python3.dll": {
+   "sha256": "e394c32bb9e2f0d813f4ed5b858ba717e54e3e6547cd36a8d8aaee66b9ca347f",
+   "size": 76512
+  },
+  "_internal/python315.dll": {
+   "sha256": "9862572fd449f32a62c1eaec2c6750a9c9fa512f4c9c2ea0e66776cf9212b7c2",
+   "size": 7910624
+  },
+  "_internal/select.pyd": {
+   "sha256": "d39e00967809d2d2cf8aea78f6fd39923cfb4ad426ccd19bbfe7163020dafffe",
+   "size": 32992
+  },
+  "_internal/unicodedata.pyd": {
+   "sha256": "ba69f643918cc520331c6a13d489d642131be23dd649d05e0cd1068fae92e76d",
+   "size": 753376
+  },
+  "_internal/VCRUNTIME140.dll": {
+   "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+   "size": 178616
+  },
+  "_internal/VCRUNTIME140_1.dll": {
+   "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+   "size": 50112
+  },
+  "_internal/websockets/speedups.cp315-win_amd64.pyd": {
+   "sha256": "bf68a5931c1d3197c7e00ea63035a05213167935aac45fe71b03aae623c2b7e1",
+   "size": 10752
+  },
+  "_internal/websockets-17.4.dist-info/entry_points.txt": {
+   "sha256": "0e7867e1d9b912c23864c02c1e574617a0b005766b1979d1edc9cadbe5d1ef36",
+   "size": 51
+  },
+  "_internal/websockets-17.4.dist-info/INSTALLER": {
+   "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+   "size": 4
+  },
+  "_internal/websockets-17.4.dist-info/licenses/LICENSE": {
+   "sha256": "0f44514998aca209d3482d10204a8adf2aa4296ff157a36a5c0922f2280632d3",
+   "size": 1538
+  },
+  "_internal/websockets-17.4.dist-info/METADATA": {
+   "sha256": "0f4dbbb04b659eb336bddd7ca16901e19f9252011c1f9fe03d3002b39cf8d653",
+   "size": 6506
+  },
+  "_internal/websockets-17.4.dist-info/RECORD": {
+   "sha256": "6b46e4803943f08e57243c87df9358913fd1f82df68589955e40e23740b59394",
+   "size": 8263
+  },
+  "_internal/websockets-17.4.dist-info/REQUESTED": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  "_internal/websockets-17.4.dist-info/top_level.txt": {
+   "sha256": "08ca5d2a49712acbd980283296dc5458e1e26d95d9d6e60856971af71b10f079",
+   "size": 11
+  },
+  "_internal/websockets-17.4.dist-info/WHEEL": {
+   "sha256": "d202f06196b40b67e1802c5647673c1da870522a29aa89d5095d30570120e9f1",
+   "size": 101
+  },
+  "_internal/winrt/_winrt.cp315-win_amd64.pyd": {
+   "sha256": "e2c961a62bb213b9b2b015fc611c0d21c621c743ebdfe72b0ed337951caea160",
+   "size": 566272
+  },
+  "_internal/winrt/windows/foundation/_table.pywinrt": {
+   "sha256": "1aae20cfa1c78f2807a95f07b79bfd55f997303dd4fc3aa82c451b6067ac1490",
+   "size": 35528
+  },
+  "_internal/winrt/windows/foundation/collections/_table.pywinrt": {
+   "sha256": "ff01c25369e88027bc428189630ab4118fb483a7fa8d1a8c0738ab81c0b9145e",
+   "size": 23752
+  },
+  "_internal/winrt/windows/media/control/_table.pywinrt": {
+   "sha256": "2eb650028d2d93a12106e2d8ddd8b250e7a5c9a8d840e4751d2713778ac27a46",
+   "size": 40568
+  },
+  "_internal/winrt/windows/storage/streams/_table.pywinrt": {
+   "sha256": "eb54b99218a82f7ae418989375a8d5f222a4f668a97c8650e0c0c8f578f7b984",
+   "size": 43152
+  },
+  "_internal/zapordi/__init__.pyc": {
+   "sha256": "2c27d0a5ec611035f22858b1ecee1b2a3aa548cab0598007cf47856e809ce2e9",
+   "size": 120
+  },
+  "_internal/zapordi/__main__.pyc": {
+   "sha256": "d306372563b63e23f5dd330c4f8307ace82fbac22faf716178738098371f0a21",
+   "size": 5463
+  },
+  "_internal/zapordi/config.pyc": {
+   "sha256": "124aae2beafe48e33bd2d13aecf7b8e96ab5a770f667e82bf37c079defb36c54",
+   "size": 2176
+  },
+  "_internal/zapordi/controls.pyc": {
+   "sha256": "599b2db77ef026db011286760e6335d45b8c1987083196324beaf7963fce5bba",
+   "size": 12197
+  },
+  "_internal/zapordi/desktop.pyc": {
+   "sha256": "79f94b40132c9e94cecc714b0ed0832980aea75ed99d4f98a1f98b7dab65b387",
+   "size": 22950
+  },
+  "_internal/zapordi/files.pyc": {
+   "sha256": "282cefeff659d9b2e5dfc4f3a968571fdd762c8a526ec646a252d68a0d275e48",
+   "size": 11934
+  },
+  "_internal/zapordi/launcher.pyc": {
+   "sha256": "28869d3667a3638bc2b432b641a3d0ae41011bfa490cc69a116d0df4797adfaf",
+   "size": 3127
+  },
+  "_internal/zapordi/pairing.pyc": {
+   "sha256": "c5c769a7be6839039d8c2506618259c6746cdce3f354bcf24ea5de22de6ebb03",
+   "size": 5187
+  },
+  "_internal/zapordi/release.json": {
+   "sha256": "47c88558dc1e35fc1166e56c0942a57d307065aa78aaf8acf07b33321428568a",
+   "size": 94
+  },
+  "_internal/zapordi/server.pyc": {
+   "sha256": "83232486f66b3bd58a4c34e5c999af47cd02163165c67e8f861018d975f2f253",
+   "size": 40611
+  },
+  "_internal/zapordi/system.pyc": {
+   "sha256": "27f31b3cb02d5ede1f2e7e78b8090c7d8f47ca54c4a1fd480f32b14c99d4ed86",
+   "size": 8630
+  },
+  "_internal/zapordi/updater.pyc": {
+   "sha256": "f6b43c9036b5507dff54bfdc8f28d18a110ff26065daa9da932761e2b6b5079a",
+   "size": 23317
+  },
+  "_internal/zapordi/web/app.js": {
+   "sha256": "0f20af4956881d20601f9695c0283279124db0e33c6f9d353473a025c56e27c5",
+   "size": 35997
+  },
+  "_internal/zapordi/web/fonts/OFL.txt": {
+   "sha256": "472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb",
+   "size": 4384
+  },
+  "_internal/zapordi/web/fonts/rubik-latin-ext.woff2": {
+   "sha256": "09472f217ad1ebb61a7669cf532f9f2f80685e07652ee862fde9a79665aef479",
+   "size": 19400
+  },
+  "_internal/zapordi/web/fonts/rubik-latin.woff2": {
+   "sha256": "691cd1d9b4c0cdf31a1dcf04259c86f92c85e69f6622abab7964d81e36890691",
+   "size": 35348
+  },
+  "_internal/zapordi/web/index.html": {
+   "sha256": "1cfa2ba694be872ea3d2f535059c6268adc9742c91983b634fbf7e4bd989c09e",
+   "size": 6921
+  },
+  "_internal/zapordi/web/pc.html": {
+   "sha256": "b1083fb20f23d04781812a7c4b497226dfaee626b9535d3b6d2708e584538079",
+   "size": 4666
+  },
+  "_internal/zapordi/web/style.css": {
+   "sha256": "a0cdcaf96fe23891410df9610d85a4e302a6784e3cafdb99afd865087656295f",
+   "size": 14074
+  },
+  "_internal/zapordi/web/update.js": {
+   "sha256": "41232d5e24427e3d6565404a78649911d40592e46351cc7ce5f66c2915277dad",
+   "size": 2600
+  },
+  "Zapordi.exe": {
+   "sha256": "6132896b072ddb74925ca19524eea53f42db24d24ef73c4c660ae49bdd0e9504",
+   "size": 5761685
+  }
+ }
+}
