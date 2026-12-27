@@ -133,7 +133,9 @@ section[data-tab=control] { display: flex; flex-direction: column; gap: 8px; pad
 #cursor { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border: 3px solid #1b2a63; border-radius: 50%; background: #ffd25e; pointer-events: none; }
 #notice { position: absolute; inset: 0; margin: 0; padding: 0 24px; display: grid; place-items: center; text-align: center; color: #f4f1e8; pointer-events: none; }
 #tip { position: absolute; left: 12px; right: 12px; bottom: 66px; margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--os); color: var(--encre); font-size: 15px; font-weight: 500; text-align: center; text-wrap: balance; pointer-events: none; }
-#zoom { position: absolute; right: 12px; bottom: 14px; min-height: 42px; }
+#zoom, #theatre { position: absolute; bottom: 14px; min-height: 42px; }
+#zoom { right: 12px; }
+#theatre { left: 12px; }
 #tools { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 0 10px 4px; }
 #tools button { min-height: 54px; padding: 6px 0; display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 13px; }
 #extras { flex: none; gap: 10px 8px; padding: 4px 12px 6px; max-height: 60%; overflow-y: auto; }
@@ -143,7 +145,7 @@ section[data-tab=control] { display: flex; flex-direction: column; gap: 8px; pad
 .keys { display: flex; gap: 6px; overflow-x: auto; margin: 10px -12px 0; padding: 0 12px 5px; scrollbar-width: none; }
 .keys button { flex: none; min-height: 44px; min-width: 46px; padding: 6px 12px; }
 #theatre-bar { display: none; }
-.theatre header, .theatre nav, .theatre #tools, .theatre #extras { display: none; }
+.theatre header, .theatre nav, .theatre #tools, .theatre #extras, .theatre #theatre { display: none; }
 .theatre section[data-tab=control] { padding: 0; gap: 0; }
 .theatre #theatre-bar { display: flex; gap: 8px; position: absolute; right: 12px; top: calc(12px + env(safe-area-inset-top)); opacity: .85; z-index: 1; }
 .theatre #keyboard { padding: 8px 16px; }

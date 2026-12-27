@@ -503,7 +503,7 @@ function fit() {
   const ratio = canvas.width / canvas.height, whole = Math.min(w, h * ratio);
   // Clavier ou options ouverts, la place manque : on garde la taille du texte plutôt que de tout réduire.
   if (view.zoom !== "free" && !((opened("with-keys") || !$("extras").hidden) && view.width))
-    view.width = (view.zoom === "auto" ? h * ratio > w && !opened("theatre") : view.zoom === "fill")
+    view.width = (view.zoom === "auto" ? h * ratio > w : view.zoom === "fill")
       ? Math.min(Math.max(w, h * ratio), whole * 3.5) : whole;
   view.width = Math.min(whole * 8, Math.max(whole, view.width));
   const cw = view.width, ch = cw / ratio;
@@ -519,7 +519,7 @@ function layout() {
   $("cursor").hidden = !view.cursor;
   if (view.cursor) $("cursor").style.transform = `translate(${view.x + view.cursor[0] * size.cw}px,${view.y + view.cursor[1] * size.ch}px)`;
   const enlarged = size.cw > size.whole + 1;
-  $("zoom").hidden = !view.on || opened("theatre");
+  $("zoom").hidden = !view.on;
   $("zoom").textContent = enlarged ? "Tout voir" : "Agrandir";
 }
 /** Déplace l'image pour garder la flèche visible. À « edge » = 0.5, elle est centrée. */
@@ -649,7 +649,7 @@ function setTheatre(on) {
   document.body.classList.toggle("theatre", on);
   setKeys(false);
   view.width = 0; view.zoom = "auto";
-  layout();
+  layout(); follow(.5);
 }
 $("theatre").onclick = async () => {
   setTheatre(true);
@@ -686,7 +686,7 @@ document.addEventListener("fullscreenchange", () => { if (!document.fullscreenEl
     queue("move", dx * speed, dy * speed);
   };
   box.onpointerdown = event => {
-    if (event.target === $("zoom")) return;
+    if (event.target.closest("button")) return;
     box.setPointerCapture(event.pointerId);
     $("tip").hidden = true;
     closeExtras();
